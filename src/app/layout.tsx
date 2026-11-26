@@ -18,6 +18,9 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  // "./" resolves against each page's own path, so every page names
+  // itself (https, no www, no trailing slash) as the canonical address.
+  alternates: { canonical: "./" },
   title: {
     default: "Kaluta — the open-source Gmail client for your AI agents",
     template: "%s · Kaluta",
