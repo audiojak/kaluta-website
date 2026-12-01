@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import FeatureAnimation from "@/components/FeatureAnimation";
+import { posts } from "@/lib/blog/posts";
 
 export const metadata: Metadata = {
   title: "Features",
   description:
-    "Work through each day's mail one thing at a time, turn email into tasks, let Claude Code or Codex action them in a writing style learned from your own mail, follow up on meetings, and sort mail with routines.",
+    "Work through each day's mail one thing at a time, turn email into tasks, let Claude Code or Codex action them in a writing style learned from your own mail, keep notes on the people you write to, follow up on meetings, and sort mail with routines.",
 };
 
 const buckets = [
@@ -59,7 +60,7 @@ const workflows: {
     src: "/img/workflow-triage.jpg",
     height: 710,
     alt: "Triage, 1 of 9: Sam Rivera asks whether Thursday at 2 works for board prep, with Open the email (O) and Open in Gmail (G); above it Kaluta's suggestion, Quick reply · about 20 seconds, Sam asks something quick, and the conversation's task. The bar: Reply · 2 answers ready (Return), Reply all, Forward, Make a task, Archive, Later and Skip for now",
-    text: "Every new conversation, people first, with Kaluta's suggestion and its reason: a quick reply when the answer takes 30 seconds or less, with up to three answers ready to pick; a task when it takes longer, filled in on the same screen; archive; or later. The bar is the same for every email (Reply, Reply all, Forward, Make a task, Archive, Later, Skip) with the suggestion marked, so Return is always Reply. Later asks when, with Gmail's snooze times or one typed in words (\"friday 3pm\"), and the email comes back to the top of Triage then, or as soon as someone writes. When an email expects an answer, Kaluta writes a whole reply for each likely option ahead of time, in your style (Reply · 2 answers ready). A long newsletter shows Kaluta's short summary first, and an invitation shows Accept, Maybe and Decline, answered in Google Calendar.",
+    text: "Every new conversation, what matters most first: those worth a look, then people, then automated mail by sender, with the header naming the group you are in (\"Worth a look · 2 of 5\"). Each has Kaluta's suggestion and its reason: a quick reply when the answer takes 30 seconds or less, with up to three answers ready to pick; a task when it takes longer, filled in on the same screen; archive; or later. The bar is the same for every email (Reply, Reply all, Forward, Make a task, Archive, Later, Skip) with the suggestion marked, so Return is always Reply. Later asks when, with Gmail's snooze times or one typed in words (\"friday 3pm\"), and the email comes back to the top of Triage then, or as soon as someone writes. When an email expects an answer, Kaluta writes a whole reply for each likely option ahead of time, in your style (Reply · 2 answers ready). A long newsletter shows Kaluta's short summary first, and an invitation shows Accept, Maybe and Decline, answered in Google Calendar.",
   },
   {
     name: "Replies",
@@ -68,7 +69,7 @@ const workflows: {
     height: 710,
     width: 1080,
     alt: "Replies, 1 of 6: Avery Kim asks whether launch goes ahead on Tuesday or moves to Thursday. Under it, What do you want to say? Return starts a new line, ⌘Return sends what you typed as it is, ⌘G has Kaluta generate the email from your notes. Typed: Go for Tuesday. I'll have the pricing copy to you by Monday noon. Starters Go for Tuesday and Push to Thursday; a microphone and a paperclip; buttons Send (⌘Return), Generate the email from this (⌘G) and Cancel",
-    text: "Conversations that ask you something and have no task. Where the answers are clear (yes or no, or the email's own choices), a whole reply for each is written ahead; otherwise Kaluta asks what you want to say. Type or dictate notes, Return for a new line: ⌘Return sends your words as they are, and ⌘G has Kaluta write the email from them (or the likely reply, with nothing typed) for you to read first. Attach a file with the paperclip, ⇧⌘A or by dropping it. Sending archives the conversation and marks it read, Archive (E) is there when no reply is needed, and ⌘Z puts it back.",
+    text: "Conversations that ask you something and have no task. Where the answers are clear (yes or no, or the email's own choices), a whole reply for each is written ahead; otherwise Kaluta asks what you want to say. Type or dictate notes, Return for a new line: ⌘Return sends your words as they are, and ⌘G has Kaluta write the email from them (or the likely reply, with nothing typed) for you to read first. Attach a file with the paperclip, ⇧⌘A or by dropping it, and copy someone in with Add Cc (⇧⌘C), by name from your mailbox. Sending archives the conversation and marks it read, Archive (E) is there when no reply is needed, and ⌘Z puts it back.",
   },
   {
     name: "Tasks",
@@ -187,9 +188,17 @@ function Workflows() {
             agent, Claude Code or Codex, working read-only in the background.
             Emails show as they were sent, and open in their own window (O) or
             in Gmail (G); C shows the rest of the conversation, and P and N
-            step through it to answer an earlier message. Ending a set closes a ring and plays a short
+            step through it to answer an earlier message. A card with no
+            suggestion says why: Kaluta has not looked at it yet, or no agent
+            is ready. Ending a set closes a ring and plays a short
             chord. There are no streaks or red counts, and work from an earlier
             day is carried over, never overdue.
+          </p>
+          <p className="mt-3 text-muted">
+            After days closed or a long sleep, a band on the Dashboard and in
+            every workflow says when mail was last checked, what Kaluta is
+            doing about it, and that what is here may be out of date or
+            already answered. It goes once the mailbox has caught up.
           </p>
           <p className="mt-3 text-muted">
             Workflows are a preview. Once Kaluta finds Claude Code or Codex on
@@ -435,6 +444,67 @@ function ForwardingIllustration() {
   );
 }
 
+function ContactIllustration() {
+  return (
+    <div
+      role="img"
+      aria-label="A contact's page: Reese Park, tagged Customer, VP and Engineering, 42 messages since March. Needs review, 1: Invoices go to a new address, held because it is about where to send things and rests on their word alone, with Accept and Reject. Open topics: Renewal pricing for 2027. You owe: Send the pricing for 50 seats, due Friday, with Make Task. Facts: Prefers a call to a long email. Waiting on them: Re: Q4 pilot scope, 4 days"
+      className="rounded-xl border border-border bg-background p-5 shadow-xl shadow-black/10"
+    >
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <div className="text-xl font-semibold tracking-tight">Reese Park</div>
+        <div className="text-sm text-muted">42 messages since March</div>
+      </div>
+      <div className="mt-2 flex flex-wrap gap-1.5 text-xs">
+        {["Customer", "VP", "Engineering"].map((t) => (
+          <span key={t} className="rounded-full bg-accent-soft px-2 py-0.5 font-medium text-accent">
+            {t}
+          </span>
+        ))}
+      </div>
+      <div className="mt-4 rounded-lg bg-warn-soft px-3 py-2.5 text-sm">
+        <div className="text-xs font-semibold tracking-wide text-muted uppercase">Needs review · 1</div>
+        <div className="mt-1 font-medium">Invoices go to a new address</div>
+        <div className="text-muted">
+          Held: it is about where to send things, and rests on their word alone.
+        </div>
+        <div className="mt-2 flex gap-2">
+          <span className="rounded-md border border-border bg-background px-2.5 py-1 font-medium">Accept</span>
+          <span className="rounded-md border border-border bg-background px-2.5 py-1">Reject</span>
+        </div>
+      </div>
+      <dl className="mt-4 space-y-3 text-sm">
+        <div>
+          <dt className="text-xs font-semibold tracking-wide text-muted uppercase">Open topics</dt>
+          <dd className="mt-1">Renewal pricing for 2027</dd>
+        </div>
+        <div>
+          <dt className="text-xs font-semibold tracking-wide text-muted uppercase">You owe</dt>
+          <dd className="mt-1 flex flex-wrap items-center justify-between gap-2">
+            <span>
+              Send the pricing for 50 seats <span className="text-muted">· due Friday</span>
+            </span>
+            <span className="rounded-md border border-border px-2 py-0.5 text-xs font-medium">Make Task</span>
+          </dd>
+        </div>
+        <div>
+          <dt className="text-xs font-semibold tracking-wide text-muted uppercase">Facts</dt>
+          <dd className="mt-1">
+            Prefers a call to a long email{" "}
+            <span className="rounded bg-accent-soft px-1.5 py-0.5 text-xs text-accent">New</span>
+          </dd>
+        </div>
+        <div>
+          <dt className="text-xs font-semibold tracking-wide text-muted uppercase">Waiting on them</dt>
+          <dd className="mt-1">
+            Re: Q4 pilot scope <span className="text-muted">· 4 days</span>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  );
+}
+
 function RoutineIllustration() {
   return (
     <div
@@ -482,9 +552,19 @@ export default function Features() {
         <p className="mx-auto mt-5 max-w-2xl text-lg text-muted text-balance">
           Kaluta walks you through each day&apos;s mail one thing at a time,
           turns email into tasks, lets your own AI agent work through them in
-          your own voice, offers free times from your calendar, follows up on
-          your meetings, keeps automated mail out of your way, gives an agent
+          your own voice, keeps notes on the people you write to, offers free
+          times from your calendar, follows up on your meetings, keeps automated mail out of your way, gives an agent
           an address of its own, and clears years of mail in one go.
+        </p>
+        <p className="mt-4 text-sm text-muted">
+          Latest:{" "}
+          <Link href={`/blog/${posts[0].slug}`} className="underline hover:text-foreground">
+            {posts[0].title}
+          </Link>{" "}
+          ·{" "}
+          <Link href="/blog" className="underline hover:text-foreground">
+            All updates
+          </Link>
         </p>
       </section>
 
@@ -512,7 +592,9 @@ export default function Features() {
             <p className="mt-3 text-muted">
               Tasks live on your Mac, grouped by when they&apos;re due. Gmail
               only sees a <span className="font-mono text-sm">Task</span> label,
-              so your web and phone inboxes stay in step.
+              so your web and phone inboxes stay in step. On the Tasks page,{" "}
+              <span className="text-foreground">New Task</span> makes one of
+              your own that is about no email.
             </p>
           </div>
           <Shot
@@ -544,6 +626,10 @@ export default function Features() {
               composer names the task and offers{" "}
               <span className="text-foreground">Send and Finish Task</span> or{" "}
               <span className="text-foreground">Send, Keep Task Open</span>.
+              Any reply written in the composer can go with{" "}
+              <span className="text-foreground">Send and Archive</span>{" "}
+              (⇧⌘Return), which marks the conversation read and archives it;
+              Undo Send brings it back with the draft.
             </p>
             <p className="mt-3 text-muted">
               A request that did several things ends with a{" "}
@@ -678,6 +764,17 @@ export default function Features() {
               puts every accepted fact and writing-guide entry on one page,
               under All, Preferences and People, each marked with whom it
               applies to: every account, this one, or particular people.
+              A filter field finds a name or address, each row can be edited
+              or deleted where it is listed, and People lists what Kaluta
+              knows about your contacts too.
+            </p>
+            <p className="mt-3 text-muted">
+              Learning Settings chooses which agent does this reading, Claude
+              Code or Codex, and whether the other may stand in when it is not
+              ready (off by default; a line says where your mail is then
+              sent). When an agent is signed out, missing or out of date,
+              Settings › Agents shows the command that fixes it, with a button
+              that runs it in Terminal.
             </p>
           </div>
           <div className="mx-auto flex w-full max-w-xl flex-wrap items-start justify-center gap-4">
@@ -996,7 +1093,9 @@ export default function Features() {
               on-device sentence model works out what each message is about in
               the background; nothing leaves the Mac. Operators like{" "}
               <span className="font-mono text-sm">from:</span> still ask for
-              exact matches only.
+              exact matches only, and{" "}
+              <span className="font-mono text-sm">tag:customer</span> finds
+              mail with anyone you have given that contact tag.
             </p>
           </div>
           <MeaningSearchIllustration />
@@ -1027,6 +1126,49 @@ export default function Features() {
           <div className="md:order-1">
             <ForwardingIllustration />
           </div>
+        </div>
+
+        <div className="grid items-center gap-10 md:grid-cols-2">
+          <div>
+            <div className="font-mono text-sm text-accent">15</div>
+            <h2 className="mt-1 text-2xl font-semibold tracking-tight">
+              Notes on the people you write to
+            </h2>
+            <p className="mt-3 text-muted">
+              <strong className="text-foreground">Contacts</strong>, in the
+              sidebar, keeps a page for each person you correspond with: facts
+              about them, the topics open between you, what each of you owes
+              the other, and tags such as Customer or VP from a list you keep.
+              Beside them are the replies you are waiting on from them, the
+              tasks made from their mail and your latest conversations. Add or
+              change anything by hand, and turn something you owe into a task.
+            </p>
+            <p className="mt-3 text-muted">
+              Learning is off until you turn it on, per account. Then your
+              agent reads conversations with people you have written to, one
+              at a time, in a session that has no tools at all. Every note
+              keeps the quote it came from and who said it. Rules in code,
+              which an agent can tighten but never loosen, hold the risky ones
+              for you to accept or reject: money, where to send things,
+              agreements and deadlines that rest on someone else&apos;s word,
+              anything from mail that failed its sender check, and any tag
+              that says what a person is to you. The rest appear marked New,
+              and one Undo removes them. Account numbers, passwords and
+              private matters such as health are never stored.{" "}
+              <span className="text-foreground">Learn From All Our Mail</span>{" "}
+              reads your history with one person, and{" "}
+              <span className="text-foreground">Learn From Past Mail</span>{" "}
+              does it for everyone you wrote to in a period.
+            </p>
+            <p className="mt-3 text-muted">
+              When Kaluta writes to someone it is given what you know about
+              them, as notes and not instructions, and nothing learned from one
+              person&apos;s mail is offered in mail to another.{" "}
+              <span className="text-foreground">Forget This Contact</span>{" "}
+              deletes everything learned about a person and leaves the mail.
+            </p>
+          </div>
+          <ContactIllustration />
         </div>
       </section>
 

@@ -28,6 +28,21 @@ served at https://kaluta.org from Vercel. Pushes to `main` deploy to
 production. Every page is static. Run `pnpm lint` and `pnpm build` before
 committing.
 
+## The blog
+
+`/blog` lists what changed, a post per update; the features page says what
+there is today. Posts are entries in `src/lib/blog/posts.tsx`, newest
+first; the index, each post's page, `/blog/feed.xml` and the sitemap are
+built from that list, and the features page links the latest one.
+
+**Whenever the features page gains or changes a feature, add a post in the
+same change** (or add to the newest post if it is the same update): a slug
+that never changes, the day the feature landed in the app, a summary of a
+sentence or two, and a body that says what is new and how it is kept safe.
+Take the wording from the spec and the features page, never from memory.
+The comparison rules below hold for posts too: say only what the app does
+today, and name no other product except a service Kaluta connects to.
+
 ## Keep the comparison pages in step with the features
 
 The site compares Kaluta with other products:

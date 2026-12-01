@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     "How Kaluta handles your Google account data and your email, what happens to a bug report or suggestion you send, and how this website uses analytics.",
 };
 
-const LAST_UPDATED = "November 19, 2026";
+const LAST_UPDATED = "December 1, 2026";
 
 export default function Privacy() {
   return (
@@ -121,6 +121,28 @@ export default function Privacy() {
         your approval in the app. Background jobs that nobody continues, such
         as suggestions and summaries, ask Codex not to keep them in your
         conversation history.
+      </p>
+      <p>
+        Learning about contacts is off until you turn it on, for each account.
+        Once on, mail you receive in conversations with people you have
+        written to is read by your own agent, one conversation at a time, in a
+        session that can use no tools; <em>Learn From All Our Mail</em> and{" "}
+        <em>Learn From Past Mail</em> do the same for older mail when you
+        start them. What is kept (short notes, each with a quote from the
+        message and who said it) is stored with that account on your Mac, is
+        given to an agent only when it writes to that person, and is never
+        published or shared between accounts. Account, card and government ID
+        numbers, passwords, and health, religion and politics are never
+        stored. <em>Forget This Contact</em> deletes a person&apos;s notes,
+        their evidence and the record of what was read. Agent mailboxes are
+        never read for this.
+      </p>
+      <p>
+        Learning Settings names the one agent, Claude Code or Codex, that
+        reads for the writing guide, facts, workflow suggestions and contacts.
+        If you turn on <em>Use the other agent when this one is not
+        ready</em> (off by default), that mail can go to the other
+        agent&apos;s provider instead, and the setting says which.
       </p>
       <p>
         A forwarding rule you accept and set to <em>Forward automatically</em>{" "}

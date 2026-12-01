@@ -120,7 +120,7 @@ const c: Comparison = {
       feature: "Learns how you write",
       openagc: {
         verdict: "yes",
-        text: "A writing guide built from your sent mail with evidence you review, kept up to date from your edits; facts about you with use-freely, ask-first or never-share",
+        text: "A writing guide built from your sent mail with evidence you review, kept up to date from your edits; facts about you with use-freely, ask-first or never-share; and, once you turn it on, notes on the people you write to, used only in mail to them",
       },
       other: { verdict: "partial", text: "Suggested Replies match your style; nothing you can read or edit" },
     },

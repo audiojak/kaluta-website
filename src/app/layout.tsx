@@ -54,7 +54,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col font-sans">
         <header className="border-b border-border">
-          <nav className="mx-auto flex max-w-5xl items-center justify-between px-5 py-4">
+          <nav className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-4">
             <Link href="/" className="flex items-center gap-2.5 font-semibold">
               <Image
                 src="/img/kaluta-mark.svg"
@@ -66,12 +66,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               />
               Kaluta
             </Link>
-            <div className="flex items-center gap-5 whitespace-nowrap text-sm text-muted">
+            <div className="flex items-center gap-3.5 whitespace-nowrap text-sm text-muted sm:gap-5">
               <Link href="/#try" className="hover:text-foreground">
                 Try it
               </Link>
               <Link href="/features" className="hover:text-foreground">
                 Features
+              </Link>
+              <Link href="/blog" className="hover:text-foreground">
+                Blog
               </Link>
               <Link href="/#how" className="hover:text-foreground max-sm:hidden">
                 How it works
@@ -98,6 +101,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               desert. It was called OpenAGC until October 2026.
             </p>
             <div className="flex flex-wrap gap-x-5 gap-y-2">
+              <Link href="/blog" className="hover:text-foreground">
+                Blog
+              </Link>
               <Link href="/privacy" className="hover:text-foreground">
                 Privacy policy
               </Link>
